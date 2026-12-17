@@ -1,0 +1,22 @@
+Notulist voor Mac
+=================
+
+Installeren
+-----------
+1. Open Terminal (Programma's › Hulpprogramma's › Terminal).
+2. Sleep install.sh uit deze map in het Terminal-venster, zodat er "bash " voor staat, of typ:
+       bash ~/Downloads/Notulist-<versie>/install.sh
+   en druk op Enter.
+
+Het script zet Notulist.app in de map Programma's, haalt de quarantainemarkering weg (de app is niet door
+Apple ondertekend) en start Notulist. De eerste keer vraagt macOS of Notulist de microfoon mag gebruiken:
+klik OK.
+
+Daarna werkt Notulist zichzelf bij: bij het opstarten vraagt het of een nieuwere versie mag worden
+geïnstalleerd.
+
+Waar staat wat
+--------------
+Instellingen en logboek:  ~/Library/Application Support/Notulist/
+Vergaderingen:            ~/Documents/Notulist/ (te wijzigen in Instellingen)
+API-sleutels:             sleutelhanger van macOS, dienst "Notulist"

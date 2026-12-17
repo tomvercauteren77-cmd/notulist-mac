@@ -1,0 +1,78 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sty="using:FluentAvalonia.Styling"
+             x:Class="Notulist.App"
+             Name="Notulist"
+             RequestedThemeVariant="Default">
+    <Application.Styles>
+        <sty:FluentAvaloniaTheme PreferSystemTheme="True" PreferUserAccentColor="True" />
+        <!-- kaarten (agenda, notities) -->
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <!-- opschrift boven een invoerveld (WinUI: Header) -->
+        <Style Selector="TextBlock.hdr">
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style Selector="TextBlock.strong">
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.secondary">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <!-- compacte agendarijen -->
+        <Style Selector="ListBox#AgendaList ListBoxItem">
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="4,1" />
+        </Style>
+    </Application.Styles>
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- meldingen, agenda en sprekers: per thema, zodat ze in donkere modus niet als lichte blokken oplichten -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="RecSoftBrush" Color="#FEE4E2" />
+                    <SolidColorBrush x:Key="RecTextBrush" Color="#C4161C" />
+                    <SolidColorBrush x:Key="RecFaintBrush" Color="#F4A3A6" />
+                    <SolidColorBrush x:Key="WarnBgBrush" Color="#FEF0C7" />
+                    <SolidColorBrush x:Key="WarnFgBrush" Color="#93370D" />
+                    <SolidColorBrush x:Key="OkFgBrush" Color="#067647" />
+                    <SolidColorBrush x:Key="PauseBgBrush" Color="#EAECF0" />
+                    <SolidColorBrush x:Key="CurrentBgBrush" Color="#FFF1C2" />
+                    <SolidColorBrush x:Key="CurrentFgBrush" Color="#1A1A1A" />
+                    <SolidColorBrush x:Key="NameBrush" Color="#1D4ED8" />
+                    <SolidColorBrush x:Key="AgendaBrush" Color="#9A4A00" />
+                    <SolidColorBrush x:Key="ErrBrush" Color="#B54708" />
+                    <SolidColorBrush x:Key="StopBgBrush" Color="#1F2A44" />
+                    <SolidColorBrush x:Key="StopBgOverBrush" Color="#344264" />
+                    <SolidColorBrush x:Key="StopFgBrush" Color="White" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="RecSoftBrush" Color="#3D1517" />
+                    <SolidColorBrush x:Key="RecTextBrush" Color="#FF7B7B" />
+                    <SolidColorBrush x:Key="RecFaintBrush" Color="#6B2023" />
+                    <SolidColorBrush x:Key="WarnBgBrush" Color="#3F2E0A" />
+                    <SolidColorBrush x:Key="WarnFgBrush" Color="#FCC769" />
+                    <SolidColorBrush x:Key="OkFgBrush" Color="#6CCB8F" />
+                    <SolidColorBrush x:Key="PauseBgBrush" Color="#2F3440" />
+                    <SolidColorBrush x:Key="CurrentBgBrush" Color="#4A3B18" />
+                    <SolidColorBrush x:Key="CurrentFgBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="NameBrush" Color="#8AB4FF" />
+                    <SolidColorBrush x:Key="AgendaBrush" Color="#F0A355" />
+                    <SolidColorBrush x:Key="ErrBrush" Color="#FF9C5B" />
+                    <SolidColorBrush x:Key="StopBgBrush" Color="#E4E7EC" />
+                    <SolidColorBrush x:Key="StopBgOverBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="StopFgBrush" Color="#1F2A44" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <!-- rood alleen voor de opname -->
+            <SolidColorBrush x:Key="RecBrush" Color="#C4161C" />
+            <SolidColorBrush x:Key="WordBrush" Color="#2B579A" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

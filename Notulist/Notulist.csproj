@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Notulist</RootNamespace>
+    <AssemblyName>Notulist</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Mac: Apple-chip (osx-arm64) en Intel (osx-x64); win-x64 alleen om op Windows te testen -->
+    <RuntimeIdentifiers>osx-arm64;osx-x64;win-x64</RuntimeIdentifiers>
+    <SelfContained>true</SelfContained>
+    <Version>1.0.0</Version>
+    <Product>Notulist</Product>
+    <SatelliteResourceLanguages>nl;en</SatelliteResourceLanguages>
+    <ApplicationIcon>Assets\notulist.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="FluentAvaloniaUI" Version="3.1.0" />
+    <PackageReference Include="Anthropic" Version="13.14.0" />
+    <!-- microfoon en afspelen: PortAudio (Core Audio op de Mac), met de bibliotheek voor elke processor -->
+    <PackageReference Include="PortAudioSharp2" Version="1.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Help.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\proefzin.wav" CopyToOutputDirectory="PreserveNewest" />
+    <AvaloniaResource Include="Assets\notulist.ico" />
+  </ItemGroup>
+
+</Project>

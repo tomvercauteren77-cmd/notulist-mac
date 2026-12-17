@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+dist/
+*.user
+*.suo
+config.json
+notulist.log
+obj-pub/
